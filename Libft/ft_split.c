@@ -23,7 +23,7 @@ static size_t	ft_countwords(char const *s, char c)
 	while (*s)
 	{
 		if (*s == c)
-			flag = 1;		
+			flag = 1;
 		else if (flag)
 		{
 			count++;
@@ -34,35 +34,84 @@ static size_t	ft_countwords(char const *s, char c)
 	return (count);
 }
 
-static void	helper(char const *s, char c, char **arr)
+static int	ft_arrstr(char *temp, char c, char **arr, size_t slen)
+{
+	size_t	count;
+	size_t	i;
+
+	count = 0;
+	i = 0;
+	while (i < slen)
+	{
+		if (temp[i] == c)
+		{
+			if (count)
+			{
+				*arr = malloc(count + 1);
+				if (!*arr)
+					return (0);
+				ft_strlcpy(*arr, &temp[i - count], count + 1);
+				arr++;
+				count = 0;
+			}
+		}
+		else
+			count++;
+		i++;
+	}
+	return (1);
+}
+
+static char	*ft_appendc(char const *s, char c)
+{
+	char	*str;
+
+	str = malloc(ft_strlen(s) + 2);
+	if (!str)
+		return (NULL);
+	ft_memcpy(str, s, ft_strlen(s));
+	str[ft_strlen(s)] = c;
+	str[ft_strlen(s) + 1] = '\0';
+	return (str);
+}
+
+static void	ft_freearr(char **arr)
 {
 	size_t	i;
-	size_t	curr;
 
 	i = 0;
-	curr = 0;
-	while (s[i])
+	while (arr[i])
 	{
-		if (ft_strchr(&s[curr], c))
-		{
-			
-		}
+		free(arr[i]);
+		i++;
 	}
+	free(arr);
 }
 
 char	**ft_split(char const *s, char c)
 {
 	char	**arr;
+	char	*temp;
 	size_t	words;
 
-	words = ft_countwords(s, c);
-	arr = malloc(sizeof(char *) * (words + 1));
-	if (!arr)
+	if (!s)
 		return (NULL);
-	if (!ft_strchr(s, c))
-		*arr = ft_strdup(s);
-	else
-		helper(s, c, arr);
-	arr[words] = NULL;
+	words = ft_countwords(s, c);
+	temp = ft_appendc(s, c);
+	if (!temp)
+		return (NULL);
+	arr = ft_calloc(words + 1, sizeof(char *));
+	if (!arr)
+	{
+		free(temp);
+		return (NULL);
+	}
+	if (!ft_arrstr(temp, c, arr, ft_strlen(s) + 1))
+	{
+		free(temp);
+		ft_freearr(arr);
+		return (NULL);
+	}
+	free(temp);
 	return (arr);
 }
