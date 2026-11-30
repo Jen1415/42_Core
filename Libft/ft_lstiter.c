@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstiter.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: qjen <qjen@student.42kl.edu.my>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 14:50:31 by qjen              #+#    #+#             */
+/*   Updated: 2026/11/30 14:50:32 by qjen             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 
 void	ft_lstiter(t_list *lst, void (*f)(void *))
@@ -10,6 +22,7 @@ void	ft_lstiter(t_list *lst, void (*f)(void *))
 		lst = lst->next;
 	}
 }
+
 /*
 void	change(void *content)
 {
@@ -39,10 +52,11 @@ int	main(void)
 	}
 	a->next = ft_lstnew(cont2);
 	ft_lstiter(a, change);
-	while (a)
+	t_list *tmp = a;
+	while (tmp)
 	{
-		printf("content: %s\n", a->content);
-		a = a->next;
+		printf("content: %s\n", (char *) tmp->content);
+		tmp = tmp->next;
 	}
 	ft_lstclear(&a, free);
 	return (0);

@@ -50,7 +50,7 @@ int	main(void)
 	printf("%zu\n", ft_strlcat(buf2, src2, 8));
 }
 case 1: dstlen >= dsize
-no cat, no null terminating the dst, return srclen + dsize.
+no cat, no rewrite the dst, return srclen + dsize.
 
 case 2: dstlen < dsize
 cat and rewrite the null terminator to dst, return srclen + dstlen

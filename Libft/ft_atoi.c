@@ -15,8 +15,8 @@
 int	ft_atoi(const char *nptr)
 {
 	size_t	i;
-	int	sign;
-	int	res;
+	int		sign;
+	int		res;
 
 	i = 0;
 	sign = 1;

@@ -115,3 +115,25 @@ char	**ft_split(char const *s, char c)
 	free(temp);
 	return (arr);
 }
+
+/*
+int	main(void)
+{
+	// char **arr = ft_split("abcde", 'c');
+	// char **arr = ft_split("cccc", 'c');
+	// char **arr = ft_split("aaa", 'c');
+	// char **arr = ft_split("abced", '\0');
+	// char **arr = ft_split("", 'c');
+	char **arr = ft_split(NULL, 'a');
+	
+	if (arr)
+	{
+		for (int i = 0; arr[i]; i++)
+		puts(arr[i]);
+		ft_freearr(arr);
+	}
+	else
+	puts("NULL");
+	return (0);
+}
+*/

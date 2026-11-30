@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstclear.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: qjen <qjen@student.42kl.edu.my>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 14:41:23 by qjen              #+#    #+#             */
+/*   Updated: 2026/11/30 14:41:24 by qjen             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "libft.h"
 #include <stdlib.h>
 
@@ -17,11 +29,6 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 }
 
 /*
-void	delete(void *content)
-{
-	free(content);
-}
-
 int	main(void)
 {
 	char	*cont1 = malloc(2);

@@ -14,7 +14,7 @@
 
 int	ft_strncmp(const char s1[], const char s2[], size_t n)
 {
-	size_t	count;
+	size_t			count;
 	unsigned char	*a;
 	unsigned char	*b;
 
@@ -40,12 +40,10 @@ int	main(void)
     printf("%d\n", ft_strncmp(string, "Hello!", 5));
     printf("%d\n", ft_strncmp(string, "Hello", 10));
     printf("%d\n", ft_strncmp(string, "Hello there", 10));
-    printf("%d\n", ft_strncmp("Hello, everybody!" + 12, "Hello, somebody!" + 11, 5));
 	puts("--------------------");
 	puts("strncmp");
     printf("%d\n", strncmp(string, "Hello!", 5));
     printf("%d\n", strncmp(string, "Hello", 10));
     printf("%d\n", strncmp(string, "Hello there", 10));
-    printf("%d\n", strncmp("Hello, everybody!" + 12, "Hello, somebody!" + 11, 5));
 }
 */
