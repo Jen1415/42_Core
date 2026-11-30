@@ -15,6 +15,12 @@
 
 #include <stddef.h>
 
+typedef	struct 		s_list
+{
+	void			*content;
+	struct s_list	*next;
+}					t_list;
+
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isalnum(int c);
@@ -37,5 +43,9 @@ char    *ft_strnstr(const char *big, const char *little, size_t len);
 int		ft_atoi(const char *nptr);
 void	*ft_calloc(size_t n, size_t size);
 char	*ft_strdup(const char *s);
+char	**ft_split(char const *s, char c);
+t_list	*ft_lstnew(void *content);
+void ft_lstdelone(t_list *lst, void (*del)(void*));
+
 
 #endif
