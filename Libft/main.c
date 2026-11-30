@@ -1,26 +1,39 @@
 #include "libft.h"
-#include <stdio.h>
 
-int main(void)
+void	change(void *content)
 {
-    // char **arr = ft_split("abcc", 'c');
-    // char **arr = ft_split("abc", '\0');
-    // char **arr = ft_split(NULL, 'c');
-    // char **arr = ft_split("", '\0');
-    // char **arr = ft_split("hello world", ' ');
-    char **arr = ft_split("ab", 'c');
-    size_t i = 0;
-    if (arr)
+	unsigned char *str = content;
+	str[0] = 'z';
+}
+
+#include <stdlib.h>
+#include <stdio.h>
+int	main(void)
+{
+	char	*cont1 = ft_strdup("a");
+	if (!cont1)
+		return (1);
+	char	*cont2 = ft_strdup("b");
+	if (!cont2)
 	{
-		while (arr[i])
-		{
-			puts(arr[i]);
-			free(arr[i]);
-			i++;            
-		}
+		free(cont1);
+		return (1);
 	}
-	else
-		printf("Null\n");
-	free(arr);
+	t_list *a = ft_lstnew(cont1);
+	if (!a)
+	{
+		free(cont1);
+		free(cont2);
+		return (1);
+	}
+	a->next = ft_lstnew(cont2);
+	ft_lstiter(a, change);
+	t_list *tmp = a;
+	while (tmp)
+	{
+		printf("content: %s\n", (char *) tmp->content);
+		tmp = tmp->next;
+	}
+	ft_lstclear(&a, free);
 	return (0);
 }

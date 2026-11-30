@@ -16,6 +16,7 @@ void	ft_lstclear(t_list **lst, void (*del)(void *))
 	}
 }
 
+/*
 void	delete(void *content)
 {
 	free(content);
@@ -25,7 +26,7 @@ int	main(void)
 {
 	char	*cont1 = malloc(2);
 	if (!cont1)
-		return (1);
+	return (1);
 	char	*cont2 = malloc(2);
 	if (!cont2)
 	{
@@ -41,3 +42,4 @@ int	main(void)
 	ft_lstclear(&a, delete);
 	return (0);
 }
+*/
