@@ -134,7 +134,7 @@ Legend: **Returns** = return value, **UB** = undefined behavior.
 | `void *ft_memmove(void *dest, const void *src, size_t n)` | Copies `n` bytes from `src` to `dest`. Memory areas **can** overlap.<br>**Returns:** `dest`. |
 | `void *ft_memchr(const void *s, int c, size_t n)` | Searches the first `n` bytes of `s` for `c`.<br>**Returns:** pointer to the first match, or `NULL`.<br>**UB:** `s` is NULL. |
 | `int ft_memcmp(const void *s1, const void *s2, size_t n)` | Compares the first `n` bytes of `s1` and `s2`.<br>**Returns:** positive if `s1` > `s2`, negative if `s1` < `s2`, 0 if equal.<br>**UB:** `s1` or `s2` is NULL. |
-| `void *ft_calloc(size_t n, size_t size)` | Allocates `n * size` bytes, all set to zero.<br>If `n` or `size` is 0, returns a pointer that can be freed.<br>If `n * size` overflows, *(your description is cut off here, so finish this line)*.<br>**Returns:** pointer to the memory. |
+| `void *ft_calloc(size_t n, size_t size)` | Allocates `n * size` bytes, all set to zero.<br>If `n` or `size` is 0, returns a pointer that can be freed.<br>If `n * size` overflows, returns error.<br>**Returns:** pointer to the memory. |
 
 ### Strings: inspect and search
 
