@@ -24,7 +24,7 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 	while (i < n)
 	{
 		if (ptr1[i] != ptr2[i])
-			return (ptr1[1] - ptr2[2]);
+			return (ptr1[i] - ptr2[i]);
 		i++;
 	}
 	return (0);
