@@ -12,19 +12,59 @@
 
 #include "ft_printf.h"
 
-void	ft_putonenbr(unsigned int n, unsigned int base, char *digits)
+void	ft_putchar_count(int n, int *cnt)
 {
-	if (n >= base)
-		ft_putonenbr(n / base, base, digits);
-	ft_putchar_fd(digits[n % base], 1);
+	ft_putchar_fd(n, 1);
+	(*cnt)++;
 }
 
-void	ft_putaddr(void *addr, char *hex_digits)
+void	ft_putnbr_count(int n, int *cnt)
+{
+	unsigned int	nbr;
+
+	nbr = n;
+	if (n < 0)
+	{
+		ft_putchar_count('-', cnt);
+		nbr = -nbr;
+	}
+	ft_putonenbr(nbr, 10, "0123456789", cnt);
+}
+
+void	ft_putstr_count(char *str, int *cnt)
+{
+	if (!str)
+	{
+		ft_putstr_fd("(null)", 1);
+		*cnt += 6;
+	}
+	else
+	{
+		while (*str)
+		{
+			ft_putchar_count(*str, cnt);
+			str++;
+		}
+	}
+}
+
+void	ft_putonenbr(size_t n, size_t base, char *digits, int *cnt)
+{
+	if (n >= base)
+		ft_putonenbr(n / base, base, digits, cnt);
+	ft_putchar_count(digits[n % base], cnt);
+}
+
+void	ft_putaddr(void *addr, char *hex_digits, int *cnt)
 {
 	size_t				bytes;
 
 	bytes = (size_t) addr;
-	ft_putstr_fd("0x", 1);
-	ft_putonenbr(bytes, 16, hex_digits);
+	if (bytes == 0)
+	{
+		ft_putstr_count("(nil)", cnt);
+		return ;
+	}
+	ft_putstr_count("0x", cnt);
+	ft_putonenbr(bytes, 16, hex_digits, cnt);
 }
-

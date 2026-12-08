@@ -12,43 +12,46 @@
 
 #include "ft_printf.h"
 
-static void	ft_match_identifier(char ch, va_list args)
+static void	ft_match_identifier(char ch, va_list *args, int *cnt)
 {
 	if (ch == 'c')
-		ft_putchar_fd(va_arg(args, int), 1);
+		ft_putchar_count(va_arg(*args, int), cnt);
 	else if (ch == 'd' || ch == 'i')
-		ft_putnbr_fd(va_arg(args, int), 1);
+		ft_putnbr_count(va_arg(*args, int), cnt);
 	else if (ch == 's')
-		ft_putstr_fd(va_arg(args, char *), 1);
+		ft_putstr_count(va_arg(*args, char *), cnt);
 	else if (ch == 'u')
-		ft_putonenbr(va_arg(args, unsigned int), 10, "0123456789");
+		ft_putonenbr(va_arg(*args, unsigned int), 10, "0123456789", cnt);
 	else if (ch == '%')
-		ft_putchar_fd('%', 1);
+		ft_putchar_count('%', cnt);
 	else if (ch == 'p')
-		ft_putaddr(va_arg(args, void *), "0123456789abcdef");
+		ft_putaddr(va_arg(*args, void *), "0123456789abcdef", cnt);
 	else if (ch == 'x')
-		ft_putonenbr(va_arg(args, unsigned int), 16, "0123456789abcdef");
+		ft_putonenbr(va_arg(*args, unsigned int), 16, "0123456789abcdef", cnt);
 	else if (ch == 'X')
-		ft_putonenbr(va_arg(args, unsigned int), 16, "0123456789ABCDEF");
+		ft_putonenbr(va_arg(*args, unsigned int), 16, "0123456789ABCDEF", cnt);
 }
 
 int	ft_printf(const char *format, ...)
 {
-	va_list	args;
+	va_list			args;
+	int				count;
 
+	count = 0;
 	va_start(args, format);
 	while (*format)
 	{
 		if (*format != '%')
 		{
-			ft_putchar_fd(*format, 1);
+			ft_putchar_count(*format, &count);
 			format++;
 		}
 		else
 		{
-			ft_match_identifier(*(format + 1), args);
+			ft_match_identifier(*(format + 1), &args, &count);
 			format += 2;
 		}
 	}
-	return (1);
+	va_end(args);
+	return (count);
 }
