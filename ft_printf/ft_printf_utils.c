@@ -34,10 +34,7 @@ void	ft_putnbr_count(int n, int *cnt)
 void	ft_putstr_count(char *str, int *cnt)
 {
 	if (!str)
-	{
-		ft_putstr_fd("(null)", 1);
-		*cnt += 6;
-	}
+		ft_putstr_count("(null)", cnt);
 	else
 	{
 		while (*str)
