@@ -12,11 +12,9 @@
 
 #include "ft_printf.h"
 
-static int	ft_match_identifier(char ch, va_list *args, int *cnt)
+static void	ft_match_identifier(char ch, va_list *args, int *cnt)
 {
-	if (ch == '\0')
-		return (-1);
-	else if (ch == 'c')
+	if (ch == 'c')
 		ft_putchar_count(va_arg(*args, int), cnt);
 	else if (ch == 'd' || ch == 'i')
 		ft_putnbr_count(va_arg(*args, int), cnt);
@@ -37,6 +35,19 @@ static int	ft_match_identifier(char ch, va_list *args, int *cnt)
 		ft_putchar_count('%', cnt);
 		ft_putchar_count(ch, cnt);
 	}
+}
+
+static int	ft_check_format(const char *format)
+{
+	while (*format)
+	{
+		if (*format == '%')
+		{
+			if (*(++format) == '\0')
+				return (0);
+		}
+		format++;
+	}
 	return (1);
 }
 
@@ -46,16 +57,15 @@ int	ft_printf(const char *format, ...)
 	int		count;
 
 	count = 0;
+	if (!ft_check_format(format))
+		return (-1);
 	va_start(args, format);
 	while (*format)
 	{
 		if (*format != '%')
 			ft_putchar_count(*format, &count);
-		else if (ft_match_identifier(*(++format), &args, &count) == -1)
-		{
-			count = -1;
-			break ;
-		}
+		else
+			ft_match_identifier(*(++format), &args, &count);
 		format++;
 	}
 	va_end(args);
