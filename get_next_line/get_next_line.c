@@ -81,8 +81,8 @@ char	*get_next_line(int fd)
 	remain = extract_remain(line);
 	if (!remain && ft_strchr(line, '\n') && *(ft_strchr(line, '\n') + 1))
 	{
-		free(line);	
+		free(line);
 		return (NULL);
-	}	
+	}
 	return (line);
 }
